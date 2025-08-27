@@ -15,3 +15,20 @@ def get_characters(file: str) -> dict[str: int]:
             char_dict[char] = 1
     
     return char_dict
+
+
+def sort_on(items):
+    return items["num"]
+
+
+def sort_dict(char_dict: dict[str: int]) -> dict:
+
+    dict_list = []
+    for key, value in char_dict.items():
+        dict_list.append({'char': key, 'num': value})
+
+    dict_list.sort(reverse=True, key=sort_on)
+
+    sorted_dict = {i['char']: i['num'] for i in dict_list}
+
+    return sorted_dict
